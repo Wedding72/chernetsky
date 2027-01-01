@@ -1,1 +1,29 @@
-.service-list-wrap{position:relative}.service-preview{position:absolute;right:2%;top:8%;width:min(30vw,380px);height:240px;overflow:hidden;opacity:0;transform:translateY(15px) rotate(2deg);pointer-events:none;border:1px solid rgba(255,90,31,.7);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);z-index:3;background:#222}.service-preview-video{position:absolute;width:100%;height:100%;object-fit:cover;filter:contrast(1.2) saturate(.55);transform:scale(1.12)}.service-preview-shade{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,90,31,.38),rgba(0,0,0,.58))}.service-preview-label{position:absolute;left:16px;bottom:14px;color:#fff;font:10px DM Mono,monospace;text-transform:uppercase;letter-spacing:.14em}.service-list-wrap[data-active] .service-preview{opacity:1;transform:translateY(0) rotate(0)}.service-list>div{position:relative;grid-template-columns:12% 43% 1fr 30px;transition:background .25s ease;padding-right:42px}.service-list>div:hover{background:rgba(255,90,31,.07)}.service-list>div:hover h3{color:var(--orange)}.service-list>div>p{letter-spacing:.03em;line-height:1.55}.service-list>div>h3{letter-spacing:0;line-height:1.08;word-spacing:.025em;transition:color .25s ease}.service-list>div>b{color:var(--orange);font:18px Manrope,sans-serif;opacity:0;transform:translateX(-5px);transition:opacity .25s ease,transform .25s ease}.service-list>div:hover>b{opacity:1;transform:translateX(0)}@media(max-width:750px){.service-preview{position:relative;right:auto;top:auto;width:100%;height:190px;margin:22px 0 20px;opacity:.9;transform:none}.service-preview-label{display:none}.service-list-wrap[data-active] .service-preview{transform:none}.service-list>div{grid-template-columns:14% 1fr 22px;padding-right:0}.service-list>div>p{grid-column:2}.service-list>div>b{grid-column:3;grid-row:1;opacity:1}.service-list>div>h3{font-size:30px}}
+
+.work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 28px }
+.work-card:first-child { grid-column: 1 / -1 }
+[data-film] { display: grid; place-items: center; position: relative; overflow: hidden; background: #171717; color: white; border: 0; padding: 0; cursor: pointer }
+[data-film]:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px }
+.film-cover { width: 100%; aspect-ratio: 9/16 }
+.work-card:first-child .film-cover, .work-card-wide .film-cover { aspect-ratio: 16/9 }
+.film-cover video { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.film-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0009, transparent 26%) }
+.work-tag { color: white; font-size: 12px }
+.play-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 64px; aspect-ratio: 1; background: #10101099; border: 1px solid #fff9; border-radius: 50%; transition: background .2s }
+.play-icon::before { content: ''; border: 9px solid transparent; border-left: 15px solid white; margin-right: -12px }
+[data-film]:is(:hover,:focus-visible) .play-icon { background: var(--orange); border-color: var(--orange) }
+.work-meta h3 { line-height: 1.15; letter-spacing: 0 }
+.service-list > div { grid-template-columns: 6% 44% 1fr; gap: 2% }
+.service-list h3 { font-size: clamp(24px, 3vw, 46px); line-height: 1.14; letter-spacing: 0 }
+.service-list p { line-height: 1.5 }
+body:has(.film-player[open]) { overflow: hidden }
+.film-player { background: transparent; padding: 0; border: 0; overflow: visible; margin: auto }
+.film-player::backdrop { background: #000e }
+.film-player video { display: block; width: auto; height: auto; max-width: 94vw; max-height: 82dvh; background: black }
+.film-player button { position: absolute; right: 0; bottom: 100%; background: transparent; color: white; border: 0; font: 36px/1 sans-serif; width: 44px; height: 44px; cursor: pointer }
+@media (max-width: 750px) {
+  .work-grid { grid-template-columns: 1fr; gap: 36px }
+  .work-meta h3 { font-size: 28px }
+  .service-list > div { grid-template-columns: 1.5rem 1fr; gap: 10px }
+  .service-list h3 { font-size: clamp(19px, 5.4vw, 28px); overflow-wrap: anywhere }
+  .service-list p { font-size: 11px }
+}

@@ -25,8 +25,8 @@
     <section class="hero">
       <div class="hero-stage">
         <div class="hero-video-wrap">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-          <source src="chernetsky-production.mp4" type="video/mp4" />
+        <video class="hero-video" poster="portfolio-2027.jpg" autoplay muted loop playsinline preload="metadata">
+          <source src="portfolio-2027.mp4" type="video/mp4" />
         </video>
         <div class="hero-shade"></div>
         </div>
@@ -51,19 +51,74 @@
     <section id="work" class="work section-pad">
       <div class="section-head"><p class="section-kicker">/ 02 — избранное</p><a href="#contact" class="text-link">запросить полное портфолио <span>↗</span></a></div>
       <div class="work-grid">
-        <article class="work-card work-card-tall"><div class="work-visual visual-red"><span class="work-number">01</span><span class="work-tag">music video</span><div class="visual-word">КЛИП</div></div><div class="work-meta"><h3>Музыка<br>в движении</h3><p>режиссура / съёмка / монтаж</p></div></article>
-        <article class="work-card"><div class="work-visual visual-orange"><span class="work-number">02</span><span class="work-tag">short film</span><div class="visual-word small">ИСТОРИЯ</div></div><div class="work-meta"><h3>Свет. Тишина.<br>Смысл.</h3><p>короткий метр / операторская работа</p></div></article>
-        <article class="work-card"><div class="work-visual visual-black"><span class="work-number">03</span><span class="work-tag">portrait</span><div class="visual-word outline">ЛИЦО</div></div><div class="work-meta"><h3>Человек<br>в кадре</h3><p>портрет / фотография / арт-дирекшн</p></div></article>
-        <article class="work-card work-card-wide"><div class="work-visual visual-gray"><span class="work-number">04</span><span class="work-tag">sound & image</span><div class="visual-word wide">ЗВУК × КАДР</div></div><div class="work-meta"><h3>Когда звук<br>становится сценой</h3><p>композиция / саунд-дизайн / визуал</p></div></article>
+        <article class="work-card">
+          <button type="button" class="film-cover" data-film="music" aria-label="Смотреть — Музыкальный клип">
+            <video src="music-preview.mp4" poster="music.jpg" preload="none" muted loop playsinline aria-hidden="true"></video>
+            <span class="work-number">01</span><span class="work-tag">02:49</span>
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
+          <div class="work-meta"><h3>Музыкальный клип</h3></div>
+        </article>
+        <article class="work-card">
+          <button type="button" class="film-cover" data-film="event" aria-label="Смотреть — Отчётное видео">
+            <video src="event-preview.mp4" poster="event.jpg" preload="none" muted loop playsinline aria-hidden="true"></video>
+            <span class="work-number">02</span><span class="work-tag">02:06</span>
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
+          <div class="work-meta"><h3>Отчётное видео</h3></div>
+        </article>
+        <article class="work-card">
+          <button type="button" class="film-cover" data-film="talk" aria-label="Смотреть — Разговорный клип">
+            <video src="talk-preview.mp4" poster="talk.jpg" preload="none" muted loop playsinline aria-hidden="true"></video>
+            <span class="work-number">03</span><span class="work-tag">01:32</span>
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
+          <div class="work-meta"><h3>Разговорный клип</h3></div>
+        </article>
+        <article class="work-card work-card-wide">
+          <button type="button" class="film-cover" data-film="scene" aria-label="Смотреть — Сцена сериала">
+            <video src="scene-preview.mp4" poster="scene.jpg" preload="none" muted loop playsinline aria-hidden="true"></video>
+            <span class="work-number">04</span><span class="work-tag">03:21</span>
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
+          <div class="work-meta"><h3>Сцена сериала</h3></div>
+        </article>
       </div>
     </section>
+    <dialog class="film-player" aria-label="Просмотр видео">
+      <button type="button" aria-label="Закрыть">×</button>
+      <video controls playsinline preload="none"></video>
+    </dialog>
+    
 
     <section id="about" class="about section-pad">
       <div class="section-head"><p class="section-kicker">/ 03 — обо мне</p><p class="side-label">Тюмень / Россия / везде</p></div>
       <div class="about-grid"><div class="about-title"><span class="big-mark">И</span><h2>Не просто<br><em>снять.</em></h2></div><div class="about-copy"><p class="lead">Создать состояние.</p><p>В работе я соединяю режиссуру, операторское мышление, фотографию и музыку. Поэтому каждый проект собирается целиком — не набором красивых кадров, а точным ощущением.</p><div class="skills"><span>режиссура</span><span>видеосъёмка</span><span>фотография</span><span>композиция</span></div></div></div>
     </section>
 
-    <section class="services section-pad"><p class="section-kicker">/ 04 — чем могу быть полезен</p><div class="service-list-wrap"><div class="service-preview" aria-hidden="true"><video class="service-preview-video" muted loop playsinline preload="metadata"><source src="chernetsky-production.mp4" type="video/mp4" /></video><div class="service-preview-shade"></div><span class="service-preview-label">наведите на направление</span></div><div class="service-list"><div data-service="clips"><span>01</span><h3>Музыкальные клипы</h3><p>концепция, режиссура, съёмка и монтаж</p><b>↗</b></div><div data-service="film"><span>02</span><h3>Короткое кино</h3><p>операторская работа и визуальный язык истории</p><b>↗</b></div><div data-service="photo"><span>03</span><h3>Фото и портреты</h3><p>съёмка для артистов, команд и личных брендов</p><b>↗</b></div><div data-service="sound"><span>04</span><h3>Музыка к видео</h3><p>авторская композиция и саунд-дизайн</p><b>↗</b></div></div></div></section>
+    <section id="services" class="services section-pad">
+      <p class="section-kicker">/ 04 — чем могу быть полезен</p>
+      <div class="service-list">
+        <div>
+          <span>01</span><h3>Музыкальные клипы</h3><p>концепция, режиссура, съёмка и монтаж</p>
+        </div>
+        <div>
+          <span>02</span><h3>Съёмка мероприятий</h3><p>репортаж и монтаж отчётного видео</p>
+        </div>
+        <div>
+          <span>03</span><h3>Разговорные клипы</h3><p>портретная съёмка, звук и монтаж</p>
+        </div>
+        <div>
+          <span>04</span><h3>Кино и сериалы</h3><p>операторская работа и визуальный язык истории</p>
+        </div>
+        <div>
+          <span>05</span><h3>Фото и портреты</h3><p>съёмка для артистов, команд и личных брендов</p>
+        </div>
+        <div>
+          <span>06</span><h3>Музыка к видео</h3><p>авторская композиция и саунд-дизайн</p>
+        </div>
+      </div>
+    </section>
 
     <section id="contact" class="contact section-pad"><div class="contact-top"><p class="section-kicker">/ 05 — контакт</p><p class="side-label">Есть идея? Расскажите.</p></div><h2>Давайте сделаем<br><em>что-то настоящее.</em></h2><a class="mail-link" href="mailto:hello@chernetsky.ru">hello@chernetsky.ru <span>↗</span></a><div class="contact-bottom"><p>Иван Чернецкий<br>режиссёр / видеограф / композитор</p><div class="socials"><a href="https://t.me/pulcream" target="_blank" rel="noreferrer">telegram</a><a href="https://www.instagram.com/pulcream?xtok=a2huMGw5M3k2YnJx" target="_blank" rel="noreferrer">instagram</a></div></div></section>
   </main>

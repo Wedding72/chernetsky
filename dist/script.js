@@ -10,9 +10,54 @@ const cookieBanner = document.querySelector('#cookie-banner');
 const cookieAccept = document.querySelector('#cookie-accept');
 if (localStorage.getItem('chernetsky-cookie-consent') === 'accepted') cookieBanner?.classList.add('is-hidden');
 cookieAccept?.addEventListener('click', () => { localStorage.setItem('chernetsky-cookie-consent', 'accepted'); cookieBanner?.classList.add('is-hidden'); });
-const serviceWrap = document.querySelector('.service-list-wrap');
-const servicePreviewVideo = document.querySelector('.service-preview-video');
-document.querySelectorAll('.service-list > div[data-service]').forEach((row) => {
-  row.addEventListener('mouseenter', () => { serviceWrap?.setAttribute('data-active', row.dataset.service); servicePreviewVideo?.play().catch(() => {}); });
-  row.addEventListener('mouseleave', () => serviceWrap?.removeAttribute('data-active'));
+
+const dialog = document.querySelector('.film-player');
+const player = dialog.querySelector('video');
+
+const previews = document.querySelectorAll('.film-cover video');
+const visible = new Set();
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function syncPreviews() {
+  for (const clip of previews) {
+    if (visible.has(clip) && !document.hidden && !dialog.open && !reducedMotion.matches) {
+      clip.play().catch(() => {});
+    } else {
+      clip.pause();
+    }
+  }
+}
+
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visible.add(entry.target);
+    else visible.delete(entry.target);
+  }
+  syncPreviews();
 });
+previews.forEach(clip => observer.observe(clip));
+document.addEventListener('visibilitychange', syncPreviews);
+reducedMotion.addEventListener('change', syncPreviews);
+
+document.querySelectorAll('[data-film]').forEach(button => {
+  button.addEventListener('click', () => {
+    video.pause();
+    player.poster = button.dataset.film + '.jpg';
+    player.src = button.dataset.film + '.mp4';
+    dialog.showModal();
+    syncPreviews();
+    player.play().catch(() => {});
+  });
+});
+
+dialog.addEventListener('click', event => {
+  if (event.target === dialog || event.target.closest('button')) dialog.close();
+});
+dialog.addEventListener('close', () => {
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  syncPreviews();
+  video.play().catch(() => {});
+});
+
